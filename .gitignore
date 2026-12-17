@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Streamlit 비밀값
+.streamlit/secrets.toml
+
+# 실제 제원·노선·회사 자료가 실수로 올라가지 않게 막는다
+private/
+*.xls
+*.xlsx
+*.dwg
+*.dxf
+*.pdf
