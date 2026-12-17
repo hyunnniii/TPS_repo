@@ -504,15 +504,15 @@ INK = "#191919"
 GRAY = "#666666"
 GRID = "#e7e7e7"
 AXIS = "#c2c2c2"
-CHART_FONT_SIZE = 20  # 그래프 글씨 크기. 화면 글씨는 .streamlit/config.toml 의 baseFontSize
+CHART_FONT_SIZE = 13  # 그래프 글씨 크기
 
 
 def new_figure(x_title, y_title):
     figure = go.Figure()
     axis = {"gridcolor": GRID, "linecolor": AXIS, "zerolinecolor": AXIS, "showline": True}
     figure.update_layout(
-        height=680,
-        margin={"l": 100, "r": 60, "t": 70, "b": 90},
+        height=560,
+        margin={"l": 70, "r": 40, "t": 50, "b": 60},
         paper_bgcolor="white",
         plot_bgcolor="white",
         font={"color": GRAY, "size": CHART_FONT_SIZE},
@@ -953,7 +953,7 @@ def page_view_rms():
     figure.add_annotation(
         x=0.5, y=0.5, xref="paper", yref="paper", showarrow=False,
         text="모터 전류 특성 자료가 없어 아직 계산하지 않습니다 (지인 확인 필요)",
-        font={"size": 24, "color": INK},
+        font={"size": 16, "color": INK},
     )
     show_figure(figure)
 
@@ -1117,27 +1117,13 @@ MENU = {
 }
 
 
-# 상단 메뉴바 크기. 1rem = config.toml 의 baseFontSize (22px)
+# 화면 여백과 Running 화면 모양.
 # data-testid 는 Streamlit 내부 이름이라 버전을 올리면 바뀔 수 있다
 PAGE_STYLE = """
 <style>
-[data-testid="stHeader"], [data-testid="stToolbar"] {
-    height: 5rem;
-    min-height: 5rem;
-}
-[data-testid="stTopNavSection"], [data-testid="stTopNavSection"] * {
-    font-size: 1.35rem;
-    line-height: 1.5;
-}
-[data-testid="stTopNavSection"] {
-    padding: 0.5rem 0.9rem;
-}
-[data-testid="stTopNavDropdownLink"], [data-testid="stTopNavDropdownLink"] * {
-    font-size: 1.2rem;
-    line-height: 1.6;
-}
+/* 메뉴바 아래 빈 여백을 줄인다 (기본 6rem) */
 [data-testid="stMainBlockContainer"] {
-    padding-top: 5.75rem;
+    padding-top: 4.5rem;
 }
 /* Running 화면: 기존 프로그램의 화면 구성을 따른다 */
 .tps-screen {

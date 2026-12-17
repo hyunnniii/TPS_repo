@@ -1,8 +1,6 @@
 [theme]
 base = "light"
 primaryColor = "#257de0"
-# 화면 전체 글씨 크기 (기본 16). 메뉴, 입력칸, 표가 함께 커진다
-baseFontSize = 22
 
 [browser]
 gatherUsageStats = false
